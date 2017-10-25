@@ -1,4 +1,3 @@
-## Troubleshooting
 If you are having problems connecting to rooms try the following things
 
 ### Disabling adblockers
