@@ -1,0 +1,105 @@
+# HaxBall headless server
+The headless server is useful if you want to run an unmanned haxball host on a vps.
+It doesn't draw or play any sounds which makes it a lot more lightweight.
+It is only controllable through a javascript API.
+
+# API
+When haxball headless server is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
+
+### `HBInit(roomConfig : RoomConfigObject) : RoomObject`
+Use this function to initialize the room, it returns the room object used to control the room.
+
+Example:
+```js
+var room = HBInit({ roomName: "My room", maxPlayers: 16 });
+room.setDefaultStadium("Big");
+room.startGame();
+```
+
+## RoomConfigObject
+RoomConfig is passed to HBInit to configure the room, all values are optional.
+### `roomName : string`
+The name for the room
+### `playerName : string`
+The name for the host player
+### `password : string`
+The password for the room (no password if ommited)
+### `maxPlayers : int`
+Max number of players the room accepts
+### `geo : {"code": string, "lat" : float, "lon" : float}`
+GeoLocation override for the room
+
+## RoomObject
+RoomObject is the main interface which lets you control the room and listen to it's events
+
+### `sendChat(message : string) : void`
+
+Sends a chat message using the host player
+
+### `setPlayerAdmin(playerID : int, admin : bool) : void`
+
+Changes the admin status of the specified player
+
+### `setPlayerTeam(playerID : int, team : int) : void`
+
+Moves the specified player to a team
+
+### `kickPlayer(playerID : int, reason : string, ban : bool) : void`
+
+Kicks the specified player from the room
+
+### `setCustomStadium(stadiumFileContents : string) : void`
+
+Parses the stadiumFileContents as an hbr2 stadium file and sets it as the selected stadium
+
+There must not be a game in progress, If a game is in progress this method does nothing
+
+### `setDefaultStadium(stadiumName : string) : void`
+
+Sets the selected stadium to one of the default stadiums. The name must match exactly (case sensitive)
+
+There must not be a game in progress, If a game is in progress this method does nothing
+
+### `startGame() : void`
+
+Starts the game, if a game is already in progress this method does nothing
+
+### `stopGame() : void`
+
+Stops the game, if no game is in progress this method does nothing
+
+### `pauseGame(pauseState : bool)`
+
+Sets the pause state of the game. true = paused and false = unpaused
+
+### `getPlayerList() : PlayerObject[]`
+
+Returns the current list of players
+
+### `getScores() : ScoresObject`
+
+If a game is in progress it returns the current score information. Otherwise it returns null
+
+## PlayerObject
+PlayerObject holds information about a player
+
+### `id : int`
+The id of the player, each player that joins the room gets a unique id that will never change.
+### `name : string`
+The name of the player.
+### `team : int`
+The team of the player.
+
+## ScoresObject
+ScoresObject holds information relevant to the current game scores
+### `red : int`
+The number of goals scored by the red team
+### `blue : int`
+The number of goals scored by the blue team
+### `time : float`
+The number of seconds elapsed (seconds don't advance while the game is paused)
+### `scoreLimit : int`
+The score limit for the game.
+### `timeLimit : float`
+The time limit for the game.
+
