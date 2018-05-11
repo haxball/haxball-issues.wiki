@@ -4,7 +4,7 @@ It doesn't draw or play any sounds which makes it a lot more lightweight.
 It is only controllable through a javascript API.
 
 # API
-When haxball headless server is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
+When haxball headless host is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
 
 ### `HBInit(roomConfig : RoomConfigObject) : RoomObject`
 Use this function to initialize the room, it returns the room object used to control the room.
