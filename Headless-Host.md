@@ -99,7 +99,7 @@ Event called when a player leaves the room.
 ### `onTeamVictory(scores : ScoresObject) : void`
 Event called when a team wins.
 
-### onPlayerChat(player : PlayerObject, message : String) : void`
+### `onPlayerChat(player : PlayerObject, message : String) : void`
 Event called when a player sends a chat message.
 
 ## PlayerObject
