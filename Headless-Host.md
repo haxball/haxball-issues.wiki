@@ -48,6 +48,16 @@ Moves the specified player to a team
 
 Kicks the specified player from the room
 
+### `setScoreLimit(limit : int) : void`
+Sets the score limit of the room
+
+If a game is in progress this method does nothing.
+
+### `setTimeLimit(limitInMinutes : int) : void`
+Sets the time limit of the room. The limit must be specified in number of minutes.
+
+If a game is in progress this method does nothing.
+
 ### `setCustomStadium(stadiumFileContents : string) : void`
 
 Parses the stadiumFileContents as an hbr2 stadium file and sets it as the selected stadium
@@ -79,6 +89,18 @@ Returns the current list of players
 ### `getScores() : ScoresObject`
 
 If a game is in progress it returns the current score information. Otherwise it returns null
+
+### `onPlayerJoin(player : PlayerObject) : void`
+Event called when a new player joins the room.
+
+### `onPlayerLeave(player : PlayerObject) : void`
+Event called when a player leaves the room.
+
+### `onTeamVictory(scores : ScoresObject) : void`
+Event called when a team wins.
+
+### onPlayerChat(player : PlayerObject, message : String) : void`
+Event called when a player sends a chat message.
 
 ## PlayerObject
 PlayerObject holds information about a player
