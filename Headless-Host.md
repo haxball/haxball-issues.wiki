@@ -1,4 +1,4 @@
-# HaxBall headless host
+# HaxBall Headless Host
 The headless room host is useful if you want to run an unmanned haxball host on a vps.
 It doesn't draw or play any sounds which makes it a lot more lightweight.
 It is only controllable through a javascript API.
