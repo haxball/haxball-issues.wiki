@@ -135,6 +135,8 @@ The id of the player, each player that joins the room gets a unique id that will
 The name of the player.
 ### `team : int`
 The team of the player.
+### `admin : bool`
+Whether the player has admin rights.
 
 ## ScoresObject
 ScoresObject holds information relevant to the current game scores
