@@ -11,6 +11,8 @@ When haxball headless host is done loading it will set `window.HBInit` and call 
 ### `HBInit(roomConfig : RoomConfigObject) : RoomObject`
 Use this function to initialize the room, it returns the room object used to control the room.
 
+After calling this function a recaptcha challenge will appear, after passing the recaptcha the room link will appear on the page.
+
 Example:
 ```js
 var room = HBInit({ roomName: "My room", maxPlayers: 16 });
