@@ -39,15 +39,17 @@ room.onPlayerLeave = function(player) {
 ## RoomConfigObject
 RoomConfig is passed to HBInit to configure the room, all values are optional.
 ### `roomName : string`
-The name for the room
+The name for the room.
 ### `playerName : string`
-The name for the host player
+The name for the host player.
 ### `password : string`
-The password for the room (no password if ommited)
+The password for the room (no password if ommited).
 ### `maxPlayers : int`
-Max number of players the room accepts
+Max number of players the room accepts.
+### `public : bool`
+If true the room will appear in the room list.
 ### `geo : {"code": string, "lat" : float, "lon" : float}`
-GeoLocation override for the room
+GeoLocation override for the room.
 
 ## RoomObject
 RoomObject is the main interface which lets you control the room and listen to it's events
