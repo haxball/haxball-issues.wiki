@@ -16,7 +16,7 @@ room.setDefaultStadium("Big");
 room.setScoreLimit(5);
 room.setTimeLimit(0);
 
-// If there are no admins left in the room it give admin to the first player in the players list.
+// If there are no admins left in the room give admin to one of the remaining players.
 function updateAdmins() { 
   // Get all players except the host (id = 0 is always the host)
   var players = room.getPlayerList().filter((player) => player.id != 0 );
