@@ -78,7 +78,7 @@ If a game is in progress this method does nothing.
 
 ### `setCustomStadium(stadiumFileContents : string) : void`
 
-Parses the stadiumFileContents as an hbr2 stadium file and sets it as the selected stadium
+Parses the stadiumFileContents as a .hbs stadium file and sets it as the selected stadium
 
 There must not be a game in progress, If a game is in progress this method does nothing
 
