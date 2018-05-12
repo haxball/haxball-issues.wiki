@@ -3,7 +3,7 @@ The headless room host is useful if you want to run an unmanned haxball host on 
 It doesn't draw or play any sounds which makes it a lot more lightweight.
 It is only controllable through a javascript API.
 
-You can load the headless host here: [here](https://html5.haxball.com/headless)
+You can load the headless host [here](https://html5.haxball.com/headless)
 
 # API
 When haxball headless host is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
