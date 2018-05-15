@@ -157,6 +157,8 @@ The time limit for the game.
 
 ## TeamID
 TeamID are int values:
+```
 Spectators: 0
 Red Team: 1
 Blue Team: 2
+```
