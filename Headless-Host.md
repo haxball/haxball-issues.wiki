@@ -72,6 +72,10 @@ Moves the specified player to a team
 
 Kicks the specified player from the room
 
+### `clearBans() : void`
+
+Clears the list of banned players.
+
 ### `setScoreLimit(limit : int) : void`
 Sets the score limit of the room
 
