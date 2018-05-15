@@ -137,7 +137,7 @@ PlayerObject holds information about a player
 The id of the player, each player that joins the room gets a unique id that will never change.
 ### `name : string`
 The name of the player.
-### `team : int`
+### `team : TeamID`
 The team of the player.
 ### `admin : bool`
 Whether the player has admin rights.
