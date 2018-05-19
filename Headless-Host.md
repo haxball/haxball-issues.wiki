@@ -90,9 +90,9 @@ If a game is in progress this method does nothing.
 
 Parses the stadiumFileContents as a .hbs stadium file and sets it as the selected stadium.
 
-See example [here](https://github.com/haxball/haxball-issues/blob/master/headless/examples/setCustomStadium.js)
-
 There must not be a game in progress, If a game is in progress this method does nothing
+
+See example [here](https://github.com/haxball/haxball-issues/blob/master/headless/examples/setCustomStadium.js).
 
 ### `setDefaultStadium(stadiumName : string) : void`
 
