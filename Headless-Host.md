@@ -100,6 +100,14 @@ Sets the selected stadium to one of the default stadiums. The name must match ex
 
 There must not be a game in progress, If a game is in progress this method does nothing
 
+### `setTeamsLock(locked : bool) : void`
+Sets the teams lock. When teams are locked players are not able to change team unless they are moved by an admin.
+
+### `setTeamColors(team : TeamID, angle : float, textColor : int, colors : []int) : void`
+Sets the colors of a team.
+
+Colors are represented as an integer, for example a pure red color is `0xFF0000`.
+
 ### `startGame() : void`
 
 Starts the game, if a game is already in progress this method does nothing
@@ -120,6 +128,9 @@ Returns the current list of players
 
 If a game is in progress it returns the current score information. Otherwise it returns null
 
+### `getBallPosition() : {"x": float, "y": float}`
+Returns the ball's position in the field or null if no game is in progress.
+
 ### `onPlayerJoin(player : PlayerObject) : void`
 Event called when a new player joins the room.
 
@@ -129,8 +140,46 @@ Event called when a player leaves the room.
 ### `onTeamVictory(scores : ScoresObject) : void`
 Event called when a team wins.
 
-### `onPlayerChat(player : PlayerObject, message : String) : void`
+### `onPlayerChat(player : PlayerObject, message : String) : bool`
 Event called when a player sends a chat message.
+
+The event function can return `false` in order to filter the chat message. This prevents the chat message from reaching other players in the room.
+
+### `onPlayerBallKick(player : PlayerObject) : void`
+Event called when a player kicks the ball.
+
+### `onTeamGoal(team : TeamID) : void`
+Event called when a team scores a goal.
+
+### `onGameStart(byPlayer : PlayerObject) : void`
+Event called when a game starts.
+
+`byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
+
+### `onGameStop(byPlayer : PlayerObject) : void`
+Event called when a game stops.
+
+`byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
+
+### `onPlayerAdminChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+Event called when a player's admin rights are changed.
+
+`byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
+
+### `onPlayerTeamChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+Event called when a player team is changed.
+
+`byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
+
+### `onPlayerKicked(kickedPlayer : Player, reason : string, ban : bool, byPlayer : PlayerObject) : void`
+Event called when a player has been kicked from the room. This is always called after the onPlayerLeave event.
+
+`byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
+
+### `onGameTick() : void`
+Event called once for every game tick (happens 60 times per second). This is useful if you want to monitor the player and ball positions without missing any ticks.
+
+This event is not called if the game is paused or stopped.
 
 ## PlayerObject
 PlayerObject holds information about a player
@@ -143,6 +192,8 @@ The name of the player.
 The team of the player.
 ### `admin : bool`
 Whether the player has admin rights.
+### `position : {"x": float, "y": float}`
+The player's position in the field, if the player is not in the field the value will be null.
 
 ## ScoresObject
 ScoresObject holds information relevant to the current game scores
