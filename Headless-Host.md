@@ -8,12 +8,12 @@ You can load the headless host [here](https://html5.haxball.com/headless)
 # API
 When haxball headless host is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
 
+**Note:** All of the API functions that modify the game's state will execute asynchronously. This means that if you move a player using the roomObject.setPlayerTeam method and immediately after you call roomObject.getPlayerList, the player list obtained will show the player's original team and not the modified one.
+
 ### `HBInit(roomConfig : RoomConfigObject) : RoomObject`
 Use this function to initialize the room, it returns the room object used to control the room.
 
 After calling this function a recaptcha challenge will appear, after passing the recaptcha the room link will appear on the page.
-
-**Note:** All of the API functions that modify the game's state will execute asynchronously. This means that if you move a player using the roomObject.setPlayerTeam method and immediately after you call roomObject.getPlayerList, the player list obtained will show the player's original team and not the modified one.
 
 Example:
 ```js
