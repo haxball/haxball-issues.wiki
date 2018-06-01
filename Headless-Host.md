@@ -38,6 +38,8 @@ room.onPlayerLeave = function(player) {
 }
 ```
 
+**Note:** All of the API functions that modify the game's state will execute asynchronously. This means that if you move a player using the roomObject.setPlayerTeam method and immediately after calling that you call roomObject.getPlayerList, the player list obtained will show the player's original team and not the modified one.
+
 ## RoomConfigObject
 RoomConfig is passed to HBInit to configure the room, all values are optional.
 ### `roomName : string`
