@@ -13,6 +13,8 @@ Use this function to initialize the room, it returns the room object used to con
 
 After calling this function a recaptcha challenge will appear, after passing the recaptcha the room link will appear on the page.
 
+**Note:** All of the API functions that modify the game's state will execute asynchronously. This means that if you move a player using the roomObject.setPlayerTeam method and immediately after you call roomObject.getPlayerList, the player list obtained will show the player's original team and not the modified one.
+
 Example:
 ```js
 var room = HBInit({ roomName: "My room", maxPlayers: 16 });
@@ -37,8 +39,6 @@ room.onPlayerLeave = function(player) {
   updateAdmins();
 }
 ```
-
-**Note:** All of the API functions that modify the game's state will execute asynchronously. This means that if you move a player using the roomObject.setPlayerTeam method and immediately after you call roomObject.getPlayerList, the player list obtained will show the player's original team and not the modified one.
 
 ## RoomConfigObject
 RoomConfig is passed to HBInit to configure the room, all values are optional.
