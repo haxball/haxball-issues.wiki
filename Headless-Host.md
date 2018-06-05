@@ -133,6 +133,16 @@ If a game is in progress it returns the current score information. Otherwise it 
 ### `getBallPosition() : {"x": float, "y": float}`
 Returns the ball's position in the field or null if no game is in progress.
 
+### `startRecording() : void`
+Starts recording of a haxball replay.
+
+Don't forget to call stop recording or it will cause a memory leak.
+
+### `stopRecording() : Uint8Array`
+Stops the recording previously started with startRecording and returns the replay file contents as a Uint8Array.
+
+Returns null if recording was not started or had already been stopped.
+
 ### `onPlayerJoin(player : PlayerObject) : void`
 Event called when a new player joins the room.
 
@@ -182,6 +192,23 @@ Event called when a player has been kicked from the room. This is always called 
 Event called once for every game tick (happens 60 times per second). This is useful if you want to monitor the player and ball positions without missing any ticks.
 
 This event is not called if the game is paused or stopped.
+
+### `onGamePause(byPlayer : PlayerObject) : void`
+Event called when the game is paused.
+
+### `onGameUnpause(byPlayer : PlayerObject) : void`
+Event called when the game is unpaused.
+
+After this event there's a timer before the game is fully unpaused, to detect when the game has really resumed you can listen for the first onGameTick event after this event is called.
+
+### `onPositionsReset() : void`
+Event called when the players and ball positions are reset after a goal happens.
+
+### `onPlayerActivity(player : PlayerObject) : void`
+Event called when a player gives signs of activity, such as pressing a key. This is useful for detecting inactive players.
+
+### `onStadiumChange(newStadiumName : string, byPlayer : PlayerObject ) : void`
+Event called when the stadium is changed.
 
 ## PlayerObject
 PlayerObject holds information about a player
