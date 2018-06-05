@@ -1,3 +1,13 @@
+## 05/06/2018
+* Added RoomObject.startRecording
+* Added RoomObject.stopRecording
+* Added RoomObject.onGamePause
+* Added RoomObject.onGameUnpause
+* Added RoomObject.onPositionsReset
+* Added RoomObject.onPlayerActivity
+* Added RoomObject.onStadiumChange
+* Fixed bug where changing stadium or changing score/time limit immediately after calling stopGame would be ignored.
+
 ## 21/05/2018
 * RoomObject.onPlayerChat now lets you filter messages
 * Added RoomObject.setTeamsLock
