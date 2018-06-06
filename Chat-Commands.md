@@ -18,7 +18,7 @@ Colors are expressed in Hexadecimal RRGGBB, for example red is FF0000, green is 
 * `color3`: The third color for the team. This is optional, if omitted the team will have only 2 colors.
 
 **Example:**
-/colors red 60 FFFFFF 0080FF 004077 002033
+/colors `red 60 FFFFFF 0080FF 004077 002033`
 
 ### `/colors <team> clear`
 Clears the colors of a team, resetting back to default colors. Only admins can use this command.
