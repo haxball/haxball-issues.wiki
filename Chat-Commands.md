@@ -5,7 +5,7 @@ Sets the player avatar text.
 Clears the player avatar text, the player text will be his number.
 
 ### `/colors <team> <angle> <textcolor> <color1> <color2> <color3>`
-Changes the colors of a team.
+Changes the colors of a team. Only admins can use this command.
 
 Colors are expressed in Hexadecimal RRGGBB, for example red is FF0000, green is 00FF00 and blue is 0000FF.
 
@@ -21,16 +21,16 @@ Colors are expressed in Hexadecimal RRGGBB, for example red is FF0000, green is 
 /colors red 60 FFFFFF 0080FF 004077 002033
 
 ### `/colors <team> clear`
-Clears the colors of a team, resetting back to default colors.
+Clears the colors of a team, resetting back to default colors. Only admins can use this command.
 
 ### `/checksum`
 Obtains a checksum of the current stadium, can be used to verify the loaded stadium if you know the checksum beforehand.
 
 ### `/set_password <password>`
-Sets the password for the room.
+Sets the password for the room. Only the host can use this command.
 
 ### `/clear_password`
-Clears the password of the room.
+Clears the password of the room. Only the host can use this command.
 
 ### `/clear_bans`
 Clears the banned player list. Only the host can use this command.
