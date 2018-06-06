@@ -36,7 +36,8 @@ Clears the password of the room.
 Clears the banned player list. Only the host can use this command.
 
 ### `/handicap <milliseconds>`
-Adds a certain amount of milliseconds of lag to your client, this can be used to give yourself a disadvantage 
+Adds a certain amount of milliseconds of lag to your client, this can be used to give yourself a disadvantage.
+It's useful for balancing when playing against someone with higher ping than you.
 
 ### `/extrapolation <milliseconds>`
 Causes the game to extrapolate by a certain amount of milliseconds. It can be used to counteract the effects of input delay but at the cost of extra "warping" in the game prediction.
