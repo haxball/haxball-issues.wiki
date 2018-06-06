@@ -20,7 +20,7 @@ Colors are expressed in Hexadecimal RRGGBB, for example red is FF0000, green is 
 **Example:**
 /colors red 60 FFFFFF 0080FF 004077 002033
 
-### `/colors <team> clear
+### `/colors <team> clear`
 Clears the colors of a team, resetting back to default colors.
 
 ### `/checksum`
