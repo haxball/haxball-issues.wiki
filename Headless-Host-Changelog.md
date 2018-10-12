@@ -1,3 +1,11 @@
+## Unreleased
+* Added headless room opening token for solving recaptcha in a different machine.
+* Added optional targetId to RoomObject.sendChat
+* Added PlayerObject.auth and PlayerObject.conn on the onPlayerJoin event.
+* Added RoomObject.clearBan
+* Added RoomObject.getPlayer
+* Added RoomObject.onRoomLink
+
 ## 05/06/2018
 * Added RoomObject.startRecording
 * Added RoomObject.stopRecording
