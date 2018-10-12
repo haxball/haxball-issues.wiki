@@ -1,4 +1,4 @@
-## Unreleased
+## 12/10/2018
 * Added headless room opening token for solving recaptcha in a different machine.
 * Added optional targetId to RoomObject.sendChat
 * Added PlayerObject.auth and PlayerObject.conn on the onPlayerJoin event.
