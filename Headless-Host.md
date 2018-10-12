@@ -54,13 +54,19 @@ Max number of players the room accepts.
 If true the room will appear in the room list.
 ### `geo : {"code": string, "lat" : float, "lon" : float}`
 GeoLocation override for the room.
+### `token : String`
+Can be used to skip the recaptcha by setting it to a token that can be obtained [here](https://www.haxball.com/headlesstoken)
+
+These tokens will expire after a few minutes.
 
 ## RoomObject
 RoomObject is the main interface which lets you control the room and listen to it's events
 
-### `sendChat(message : string) : void`
+### `sendChat(message : string, targetId? : Int) : void`
 
 Sends a chat message using the host player
+
+If targetId is null or undefined the message is sent to all players. If targetId is defined the message is sent only to the player with a matching id.
 
 ### `setPlayerAdmin(playerID : int, admin : bool) : void`
 
@@ -73,6 +79,10 @@ Moves the specified player to a team
 ### `kickPlayer(playerID : int, reason : string, ban : bool) : void`
 
 Kicks the specified player from the room
+
+### `clearBan(playerId : int) : void`
+
+Clears the ban for a playerId that belonged to a player that was previously banned.
 
 ### `clearBans() : void`
 
@@ -121,6 +131,10 @@ Stops the game, if no game is in progress this method does nothing
 ### `pauseGame(pauseState : bool)`
 
 Sets the pause state of the game. true = paused and false = unpaused
+
+### `getPlayer(playerId : Int) : PlayerObject`
+
+Returns the player with the specified id. Returns null if the player doesn't exist.
 
 ### `getPlayerList() : PlayerObject[]`
 
@@ -210,6 +224,9 @@ Event called when a player gives signs of activity, such as pressing a key. This
 ### `onStadiumChange(newStadiumName : string, byPlayer : PlayerObject ) : void`
 Event called when the stadium is changed.
 
+### `onRoomLink(url : string) : void`
+Event called when the room link is obtained.
+
 ## PlayerObject
 PlayerObject holds information about a player
 
@@ -223,6 +240,17 @@ The team of the player.
 Whether the player has admin rights.
 ### `position : {"x": float, "y": float}`
 The player's position in the field, if the player is not in the field the value will be null.
+### `auth : String`
+The player's public ID.
+
+Can be null if the ID validation fails.
+
+This property is only set in the RoomObject.onPlayerJoin event.
+
+### `conn : String`
+A string that uniquely identifies the player's connection, if two players join using the same network this string will be equal.
+
+This property is only set in the RoomObject.onPlayerJoin event.
 
 ## ScoresObject
 ScoresObject holds information relevant to the current game scores
