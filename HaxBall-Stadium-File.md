@@ -1,3 +1,5 @@
+**This page is not yet complete, it will be finished soon.**
+
 # HaxBall Stadium File (.hbs)
 
 A HaxBall stadium file is a text file with json5 format which contains a single StadiumObject.
