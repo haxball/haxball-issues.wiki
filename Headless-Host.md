@@ -157,6 +157,9 @@ Stops the recording previously started with startRecording and returns the repla
 
 Returns null if recording was not started or had already been stopped.
 
+### `setPassword(pass : string) : void`
+Changes the password of the room, if pass is null the password will be cleared.
+
 ### `onPlayerJoin(player : PlayerObject) : void`
 Event called when a new player joins the room.
 
