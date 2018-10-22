@@ -1,3 +1,6 @@
+## 22/10/2018
+* Added RoomObject.setPassword
+
 ## 12/10/2018
 * Added headless room opening token for solving recaptcha in a different machine.
 * Added optional targetId to RoomObject.sendChat
