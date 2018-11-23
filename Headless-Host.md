@@ -200,7 +200,7 @@ Event called when a player team is changed.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onPlayerKicked(kickedPlayer : Player, reason : string, ban : bool, byPlayer : PlayerObject) : void`
+### `onPlayerKicked(kickedPlayer : PlayerObject, reason : string, ban : bool, byPlayer : PlayerObject) : void`
 Event called when a player has been kicked from the room. This is always called after the onPlayerLeave event.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
