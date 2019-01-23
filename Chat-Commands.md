@@ -26,6 +26,9 @@ Clears the colors of a team, resetting back to default colors. Only admins can u
 ### `/checksum`
 Obtains a checksum of the current stadium, can be used to verify the loaded stadium if you know the checksum beforehand.
 
+### `/store`
+Stores the current stadium of the room, the stadium will then appear in the stadium selection menu.
+
 ### `/set_password <password>`
 Sets the password for the room. Only the host can use this command.
 
