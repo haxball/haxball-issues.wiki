@@ -168,7 +168,7 @@ Default value is 0 which makes the segment a straight line.
 ### `curveF : float`
 Alternative representation of the segment's curve. If this value is present the `curve` value will be ignored.
 
-This value is only necessary for exporting stadiums without precision loss, it is recommended to remove `curveF` and use only `curve` when editing an exported stadium.
+This value is only useful for exporting stadiums without precision loss, it is recommended to remove `curveF` and use only `curve` when editing an exported stadium.
 
 ### `bias : float`
 
