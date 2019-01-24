@@ -161,6 +161,15 @@ Index of a vertex in the stadium vertex list to be used as the second point of t
 
 ### `bCoef : float`
 ### `curve : float`
+The angle in degrees with which the segment will curve forming an arc between it's two vertexes.
+
+Default value is 0 which makes the segment a straight line.
+
+### `curveF : float`
+Alternative representation of the segment's curve. If this value is present the `curve` value will be ignored.
+
+This value is only necessary for exporting stadiums without precision loss, it is recommended to remove `curveF` and use only `curve` when editing an exported stadium.
+
 ### `bias : float`
 
 If set to 0 the segment will collide normally on both sides.
