@@ -44,6 +44,12 @@ Default value: "ball"
 
 The distance from <0,0> at which the teams will spawn during kickoff.
 
+### `canBeStored : Boolean`
+
+This value defines whether this stadium can be stored with the /store command.
+
+Default value: true
+
 ### `bg : BackgroundObject`
 
 An object describing the background for the stadium.
