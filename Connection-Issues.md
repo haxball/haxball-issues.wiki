@@ -37,5 +37,6 @@ Keep in mind that DMZ makes your computer more accessible to the internet which 
 
 ### Forward all UDP in the ephemeral port range.
 If you are using windows vista or higher the ephemeral port range is 49152 to 65535.
-Forwarding this range to your computer might improve the situation. For this you will need to set up your computer to use a static ip address instead of dynamically obtaining one with DHCP.
+
+Forwarding UDP in this range to your computer might improve the situation. For this you will need to set up your computer to use a static ip address instead of dynamically obtaining one with DHCP.
 
