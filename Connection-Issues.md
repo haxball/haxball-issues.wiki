@@ -10,11 +10,32 @@ This page will run a set of diagnostic tests regarding WebRTC, the expected resu
 
 Users that have Symmetric NAT will be unable to join rooms hosted by other users that also have Symmetric NAT. This is a router problem.
 
+If no Srflx candidates and no Host candidates are found it's likely that your browser is blocking WebRTC.
+
 ### Disabling adblockers and all extensions
 Some ad blockers or extensions will prevent webrtc from connecting, see if disabling the ad blocker fixes the problem.
 
 ### Try with a different browser
 If you normally use Chrome, try installing Firefox and trying with that. If you use Firefox then try installing Chrome.
 
+### Try to find a NAT setting in your router
+Some routers allow you to configure the NAT behaviour, the name of this setting can vary between routers. Look for the words:
+* full-cone
+* restricted-cone
+* port-restricted-cone
+* NAPT
+* symmetric-nat
+
+They are ordered from best mode to worst mode.
+
+Most routers don't have this option so don't get your hopes up.
+
 ### Enable DMZ in your router
-If your router has Symmetric NAT then DMZ could improve the situation, for that you will need to set up your computer to have a static ip address in your local area network and then configure your router to enable DMZ and point it to your static ip address.
+Enabling DMZ and pointing it towards your computer can improve the symmetric nat situation. For this you will need to set up your computer to use a static ip address instead of dynamically obtaining one with DHCP.
+
+Keep in mind that DMZ makes your computer more accessible to the internet which is generally bad for security.
+
+### Forward all UDP in the ephemeral port range.
+If you are using windows vista or higher the ephemeral port range is 49152 to 65535.
+Forwarding this range to your computer might improve the situation. For this you will need to set up your computer to use a static ip address instead of dynamically obtaining one with DHCP.
+
