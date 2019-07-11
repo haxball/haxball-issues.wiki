@@ -35,8 +35,10 @@ Enabling DMZ and pointing it towards your computer can improve the symmetric nat
 
 Keep in mind that DMZ makes your computer more accessible to the internet which is generally bad for security.
 
-### Forward all UDP in the ephemeral port range.
+### Forward all UDP in the ephemeral port range
 If you are using windows vista or higher the ephemeral port range is 49152 to 65535.
 
 Forwarding UDP in this range to your computer might improve the situation. For this you will need to set up your computer to use a static ip address instead of dynamically obtaining one with DHCP.
 
+### Replace the router
+If all else fails then you can try replacing the router for a different model. Sadly the NAT mode is usually not advertised so there's no good way to know if the router works properly without trying it.
