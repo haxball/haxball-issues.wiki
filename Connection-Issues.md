@@ -43,5 +43,8 @@ Forwarding UDP in this range to your computer might improve the situation. For t
 ### Reduce the number of routers to a minimum
 If your home network has more than router between the internet cable and your computer then try connecting your computer to the first router. The less routing the better.
 
+### Set your router to bridge mode
+If you are fine with having a single computer connected to the router, then setting it as bridge will get rid of NAT and probably improve the situation.
+
 ### Replace the router
 If all else fails then you can try replacing the router for a different model. Sadly the NAT mode is usually not advertised so there's no good way to know if the router works properly without trying it.
