@@ -165,6 +165,24 @@ Returns null if recording was not started or had already been stopped.
 ### `setPassword(pass : string) : void`
 Changes the password of the room, if pass is null the password will be cleared.
 
+### `reorderPlayers( playerIdList : Array<Int>, moveToTop : Bool) : void`
+First all players listed are removed, then they are reinserted in the same order they appear in the playerIdList.
+
+If moveToTop is true players are inserted at the top of the list, otherwise they are inserted at the bottom of the list.
+
+### `sendAnnouncement(msg:String, targetId?:Int, color?:Int, style?:String, sound?:Int)`
+Sends a host announcement with msg as contents.
+
+If targetId is null or undefined the message is sent to all players, otherwise it's sent only to the player with matching targetId.
+
+color will set the color of the announcement text, it's encoded as an integer (0xFF0000 is red, 0x00FF00 is green, 0x0000FF is blue).
+
+If color is null or undefined the text will use the default chat color.
+
+style will set the style of the announcement text, it must be one of the following strings: `"bold","italic", "small", "small-bold", "small-italic"`
+
+If sound is set to 0 the announcement will produce no sound. If sound is set to 1 the announcement will produce a normal chat sound. If set to 2 it will produce a notification sound.
+
 ### `onPlayerJoin(player : PlayerObject) : void`
 Event called when a new player joins the room.
 
