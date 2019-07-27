@@ -493,7 +493,7 @@ Event called when the room link is obtained.
 
 
 ### `onKickRateLimitSet`
-`onKickRateLimitSet(byPlayer : PlayerObject, min : Int, rate : Int, burst : Int)`
+`onKickRateLimitSet(min : Int, rate : Int, burst : Int, byPlayer : PlayerObject)`
 
 Event called when the kick rate is set.
 
