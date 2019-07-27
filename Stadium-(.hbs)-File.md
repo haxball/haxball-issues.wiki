@@ -1,5 +1,3 @@
-**This page is not yet complete, it will be finished soon.**
-
 # HaxBall Stadium File (.hbs)
 
 A HaxBall stadium file is a text file with json5 format which contains a single StadiumObject.
@@ -145,8 +143,11 @@ Default value: "718C5A"
 A vertex is a point which can collide with discs but cannot move and is not visible.
 
 ### `x : float`
+The x position for the vertex.
 ### `y : float`
+The y position for the vertex.
 ### `bCoef : float`
+The bouncing coefficient.
 ### `cMask : string[]`
 A list of flags that represent this object's collision mask.
 
@@ -172,6 +173,8 @@ Index of a vertex in the stadium vertex list to be used as first point of the se
 Index of a vertex in the stadium vertex list to be used as the second point of the segment.
 
 ### `bCoef : float`
+The bouncing coefficient.
+
 ### `curve : float`
 The angle in degrees with which the segment will curve forming an arc between it's two vertexes.
 
@@ -240,8 +243,14 @@ The team the goal belongs to. Possible values: "red" or "blue"
 Planes are collision objects that divide the map in two by an infinite line. They are useful for creating the boundaries of the stadium.
 
 ### `normal : float[]`
+The direction vector of the plane in an array form [x, y].
+
 ### `dist : float`
+The distance from coordinates [0,0] (in direction of the normal) in which the plane is located at.
+
 ### `bCoef : float`
+The bouncing coefficient.
+
 ### `cMask : string[]`
 A list of flags that represent this object's collision mask.
 
@@ -259,12 +268,22 @@ A list of flags that represent this object's collision group.
 Discs are circular physical objects that are placed in the stadium, they can move and collide with other discs.
 
 ### `pos : float[]`
+The starting position of the object in array form [x, y].
 ### `speed : float[]`
+The starting speed of the object in array form [x, y].
 ### `radius : float`
+The radius of the disc.
 ### `invMass : float`
+The inverse of the disc's mass.
 ### `damping : float`
+The damping factor of the disc.
 ### `color : Color`
+The disc fill color.
+
+Default value: `"FFFFFF"`
+
 ### `bCoef : float`
+The bouncing coefficient.
 ### `cMask : string[]`
 A list of flags that represent this object's collision mask.
 
@@ -282,9 +301,16 @@ A list of flags that represent this object's collision group.
 Player physics describes physical constants affecting the players.
 
 ### `bCoef : float`
+See Disc.bCoef
 ### `invMass : float`
+See Disc.invMAss
 ### `damping : float`
+See Disc.damping
 ### `acceleration : float`
+How fast a player accelerates when moving around with his keys.
 ### `kickingAcceleration : float`
+Replaces acceleration when the player is holding the kick button.
 ### `kickingDamping : float`
+Replaces damping when the player is holding the kick button.
 ### `kickStrength : float`
+How much force the player applies to the a ball when kicking.
