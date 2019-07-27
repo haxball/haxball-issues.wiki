@@ -148,7 +148,13 @@ A vertex is a point which can collide with discs but cannot move and is not visi
 ### `y : float`
 ### `bCoef : float`
 ### `cMask : string[]`
+A list of flags that represent this object's collision mask.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 ### `cGroup : string[]`
+A list of flags that represent this object's collision group.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
 
@@ -187,7 +193,13 @@ This property can be useful to create boundaries that small and fast moving ball
 Default value: 0
 
 ### `cMask : string[]`
+A list of flags that represent this object's collision mask.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 ### `cGroup : string[]`
+A list of flags that represent this object's collision group.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 ### `vis : bool`
 
@@ -231,7 +243,13 @@ Planes are collision objects that divide the map in two by an infinite line. The
 ### `dist : float`
 ### `bCoef : float`
 ### `cMask : string[]`
+A list of flags that represent this object's collision mask.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 ### `cGroup : string[]`
+A list of flags that represent this object's collision group.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
 
@@ -248,7 +266,13 @@ Discs are circular physical objects that are placed in the stadium, they can mov
 ### `color : Color`
 ### `bCoef : float`
 ### `cMask : string[]`
+A list of flags that represent this object's collision mask.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 ### `cGroup : string[]`
+A list of flags that represent this object's collision group.
+
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
 
