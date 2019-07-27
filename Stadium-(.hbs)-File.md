@@ -89,7 +89,7 @@ Disc used to create the ball.
 If omitted default ball physics will be used.
 
 
-
+***
 
 ## BackgroundObject
 
@@ -136,7 +136,7 @@ Background color for the stadium.
 Default value: "718C5A"
 
 
-
+***
 
 ## Vertex
 
@@ -158,7 +158,7 @@ A list of flags that represent this object's collision group.
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
-
+***
 
 ## Segment
 
@@ -217,7 +217,7 @@ The color with which the segment will be drawn.
 Default value: "000000" (black)
 
 
-
+***
 
 ## Goal
 
@@ -236,7 +236,7 @@ The coordinates of the second point of the line in an array form [x, y].
 The team the goal belongs to. Possible values: "red" or "blue"
 
 
-
+***
 
 ## Plane
 
@@ -261,7 +261,7 @@ A list of flags that represent this object's collision group.
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
-
+***
 
 ## Disc
 
@@ -294,7 +294,7 @@ A list of flags that represent this object's collision group.
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
 
-
+***
 
 ## PlayerPhysics
 
