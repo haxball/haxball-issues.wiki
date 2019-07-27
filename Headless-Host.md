@@ -269,6 +269,84 @@ If sound is set to 0 the announcement will produce no sound. If sound is set to 
 
 
 
+### `setKickRateLimit`
+`setKickRateLimit(min : Int = 2, rate : Int = 0, burst : Int = 0)
+
+Sets the room's kick rate limits.
+
+min is the minimum amount of frames between two kicks by the same player. Players wont be able to kick more frequently than this number of frames.
+
+rate is the allowed amount of frames between two kicks, but unlike min rate a player to save up more kicks and spend them later all at once depending on the burst value.
+
+burst determines how many extra kicks the player is able to save up.
+
+
+
+### `setPlayerAvatar`
+`setPlayerAvatar( playerId : Int, avatar : String )
+
+Overrides the avatar of the target player.
+
+If avatar is set to null the override is cleared and the player will be able to use his own avatar again.
+
+
+
+### `setDiscProperties`
+`setDiscProperties( discIndex : Int, properties : DiscPropertiesObject )`
+
+Sets properties of the target disc.
+
+Properties that are null or undefined will not be set and therefor will preserve whatever value the disc already had.
+
+For example `room.setDiscProperties(0, {x: 0, y: 0});` will set the position of disc 0 to <0,0> while leaving any other value intact.
+
+
+
+### `getDiscProperties`
+`getDiscProperties( discIndex : Int ) : DiscPropertiesObject`
+
+Gets the properties of the disc at discIndex. Returns null if discIndex is out of bounds.
+
+
+
+### `setPlayerDiscProperties`
+`setDiscProperties( playerId : Int, properties : DiscPropertiesObject )`
+
+Same as setDiscProperties but targets the disc belonging to a player with the given Id.
+
+
+
+### `getPlayerDiscProperties`
+`getPlayerDiscProperties( discIndex : Int ) : DiscPropertiesObject`
+
+Same as getDiscProperties but targets the disc belonging to a player with the given Id.
+
+
+
+### `getDiscCount`
+`getDiscCount()`
+
+Gets the number of discs in the game including the ball and player discs.
+
+
+
+### `CollisionFlags`
+`CollisionFlags : CollisionFlagsObject`
+
+Object filled with the collision flags constants that compose the cMask and cGroup disc properties.
+
+Example usage:
+```js
+// Check if disc 4 belongs to collision group "ball":
+var discProps = room.getDiscProperties(4);
+var hasBallFlag = (discProps.cGroup & room.CollisionFlags.ball) != 0;
+
+// Add "wall" to disc 5 collision mask without changing any other of it's flags:
+var discProps = room.getDiscProperties(5);
+room.setDiscProperties(5, {cMask: discProps.cMask | room.CollisionFlags.wall});
+```
+
+
 ### `onPlayerJoin`
 `onPlayerJoin(player : PlayerObject) : void`
 
