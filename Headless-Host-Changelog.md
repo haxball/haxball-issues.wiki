@@ -1,3 +1,17 @@
+## Not yet released
+
+* Added RoomObject.CollisionFlags
+* Added RoomObject.getDiscCount
+* Added RoomObject.getPlayerDiscProperties
+* Added RoomObject.setPlayerDiscProperties
+* Added RoomObject.getDiscProperties
+* Added RoomObject.setDiscProperties
+* Added RoomObject.setPlayerAvatar
+* Added RoomObject.setKickRateLimit
+* Added RoomObject.sendAnnouncement (replacement for sendChat in rooms with "noPlayer")
+* Added RoomObject.reorderPlayers
+* Added "noPlayer" room config option that removes the host player.
+
 ## 22/10/2018
 * Added RoomObject.setPassword
 
