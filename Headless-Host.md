@@ -253,7 +253,7 @@ If moveToTop is true players are inserted at the top of the list, otherwise they
 ### `sendAnnouncement`
 `sendAnnouncement(msg:String, targetId?:Int, color?:Int, style?:String, sound?:Int)`
 
-Sends a host announcement with msg as contents. Unlike sendChat announcement will work without a host player and has a larger limit on the number of characters.
+Sends a host announcement with msg as contents. Unlike sendChat, announcements will work without a host player and has a larger limit on the number of characters.
 
 If targetId is null or undefined the message is sent to all players, otherwise it's sent only to the player with matching targetId.
 
