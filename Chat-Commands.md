@@ -46,3 +46,12 @@ It's useful for balancing when playing against someone with higher ping than you
 Causes the game to extrapolate by a certain amount of milliseconds. It can be used to counteract the effects of input delay but at the cost of extra "warping" in the game prediction.
 
 It is recommended to leave this at 0 unless you have input delay.
+
+### `/kick_reatelimit <min> <rate> <burst>
+Set's the room's ball-kick ratelimit.
+
+`min` is the minimum number of logic-frames between two kicks. It is impossible to kick faster than this.
+
+`rate` works like min but lets players save up extra kicks to use them later depending on the value of `burst`.
+
+`burst` is how many extra kicks a player can save up.
