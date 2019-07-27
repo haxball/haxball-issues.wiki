@@ -1,4 +1,4 @@
-Collision flags are what haxball's physics uses to determine which objects collide with each other and which objects ignore each other.
+Collision flags are what haxball's physics uses to determine which objects collide and which objects ignore each other.
 
 Each flag represents a group or category.
 
