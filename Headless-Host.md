@@ -598,3 +598,27 @@ The disc's color expressed as an integer (0xFF0000 is red, 0x00FF00 is green, 0x
 The disc's collision mask (Represents what groups the disc can collide with)
 ### `cGroup : Int`
 The disc's collision groups
+
+
+
+***
+
+## CollisionFlagsObject
+
+CollisionFlagsObjects contains flag constants that are used as helpers for reading and writing collision flags.
+
+The flags are `ball`, `red`, `blue`, `redKO`, `blueKO`, `wall`, `all`, `kick`, `score`, `c0`, `c1`, `c2` and `c3`
+
+
+Example usage:
+```js
+var cf = room.CollisionFlags;
+
+// Check if disc 4 belongs to collision group "ball":
+var discProps = room.getDiscProperties(4);
+var hasBallFlag = (discProps.cGroup & cf.ball) != 0;
+
+// Add "wall" to the collision mask of disc 5 without changing any other of it's flags:
+var discProps = room.getDiscProperties(5);
+room.setDiscProperties(5, {cMask: discProps.cMask | cf.wall});
+```
