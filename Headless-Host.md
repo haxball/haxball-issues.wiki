@@ -171,7 +171,7 @@ First all players listed are removed, then they are reinserted in the same order
 If moveToTop is true players are inserted at the top of the list, otherwise they are inserted at the bottom of the list.
 
 ### `sendAnnouncement(msg:String, targetId?:Int, color?:Int, style?:String, sound?:Int)`
-Sends a host announcement with msg as contents.
+Sends a host announcement with msg as contents. Unlike sendChat announcement will work without a host player and has a larger limit on the number of characters.
 
 If targetId is null or undefined the message is sent to all players, otherwise it's sent only to the player with matching targetId.
 
@@ -179,7 +179,9 @@ color will set the color of the announcement text, it's encoded as an integer (0
 
 If color is null or undefined the text will use the default chat color.
 
-style will set the style of the announcement text, it must be one of the following strings: `"bold","italic", "small", "small-bold", "small-italic"`
+style will set the style of the announcement text, it must be one of the following strings: `"normal","bold","italic", "small", "small-bold", "small-italic"`
+
+If style is null or undefined `"normal"` style will be used.
 
 If sound is set to 0 the announcement will produce no sound. If sound is set to 1 the announcement will produce a normal chat sound. If set to 2 it will produce a notification sound.
 
