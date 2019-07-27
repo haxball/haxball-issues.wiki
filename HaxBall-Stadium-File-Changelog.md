@@ -9,7 +9,7 @@
 * Added `PlayerPhysics.cGroup` and `PlayerPhysics.radius`
 * Added `PlayerPhysics.kickback`, which is a force applied back to the player when he kicks.
 * Added `Disc.gravity` and `PlayerPhysics.gravity`
-* Added StadiumObject.canBeStored, if set to false the stadium can't be stored with the /store command.
+* Added `StadiumObject.canBeStored`, if set to false the stadium can't be stored with the /store command.
 
 ## 12/10/2018
 
