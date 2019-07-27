@@ -349,6 +349,8 @@ Gets the number of discs in the game including the ball and player discs.
 
 Object filled with the collision flags constants that compose the cMask and cGroup disc properties.
 
+[Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
+
 Example usage:
 ```js
 // Check if disc 4 belongs to collision group "ball":
