@@ -341,7 +341,7 @@ Example usage:
 var discProps = room.getDiscProperties(4);
 var hasBallFlag = (discProps.cGroup & room.CollisionFlags.ball) != 0;
 
-// Add "wall" to disc 5 collision mask without changing any other of it's flags:
+// Add "wall" to the collision mask of disc 5 without changing any other of it's flags:
 var discProps = room.getDiscProperties(5);
 room.setDiscProperties(5, {cMask: discProps.cMask | room.CollisionFlags.wall});
 ```
@@ -536,3 +536,34 @@ Spectators: 0
 Red Team: 1
 Blue Team: 2
 ```
+
+
+## DiscPropertiesObject
+DiscPropertiesObject holds information about a game physics disc.
+
+### `x : Float`
+The x coordinate of the disc's position
+### `y : Float`
+The y coordinate of the disc's position
+### `xspeed : Float`
+The x coordinate of the disc's speed vector
+### `yspeed : Float`
+The y coordinate of the disc's speed vector
+### `xgravity : Float`
+The x coordinate of the disc's gravity vector
+### `ygravity : Float`
+The y coordinate of the disc's gravity vector
+### `radius : Float`
+The disc's radius
+### `bCoeff : Float`
+The disc's bouncing coefficient
+### `invMass : Float`
+The inverse of the disc's mass
+### `damping : Float`
+The disc's damping factor.
+### `color : Int`
+The disc's color expressed as an integer (0xFF0000 is red, 0x00FF00 is green, 0x0000FF is blue, -1 is transparent)
+### `cMask : Int`
+The disc's collision mask (Represents what groups the disc can collide with)
+### `cGroup : Int`
+The disc's collision groups
