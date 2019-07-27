@@ -63,3 +63,14 @@ Player's cMask is always set to `ball`, `red`, `blue` and `wall`.
 During kickOff players will also have `redKO` or `blueKO` in their cMask depending on which team the kickoff belongs to.
 
 It is not possible to modify a player's cMask (but it is possible to modify it's cGroup)
+
+
+***
+
+## Stadium (.hbs) File Collision Flags
+
+In .hbs files collision flags are defined as an array of strings where each string is the name of a flag.
+
+Example: `"cMask": ["red", "blue", "redKO", "ball", "c1"]`
+
+The `all` flag can be combined with other flags to form an union. Example: `"cMask": ["all", "c0", "c2"]`.
