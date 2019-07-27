@@ -270,7 +270,7 @@ If sound is set to 0 the announcement will produce no sound. If sound is set to 
 
 
 ### `setKickRateLimit`
-`setKickRateLimit(min : Int = 2, rate : Int = 0, burst : Int = 0)
+`setKickRateLimit(min : Int = 2, rate : Int = 0, burst : Int = 0)`
 
 Sets the room's kick rate limits.
 
@@ -283,7 +283,7 @@ burst determines how many extra kicks the player is able to save up.
 
 
 ### `setPlayerAvatar`
-`setPlayerAvatar( playerId : Int, avatar : String )
+`setPlayerAvatar( playerId : Int, avatar : String )`
 
 Overrides the avatar of the target player.
 
