@@ -63,10 +63,14 @@ Can be used to skip the recaptcha by setting it to a token that can be obtained 
 
 These tokens will expire after a few minutes.
 
+
 ### `noPlayer : Bool`
-If set to true the room player list will be empty, the playerName setting will be ignored and events will have null as the byPlayer argument.
+If set to true the room player list will be empty, the playerName setting will be ignored.
 
 Default value is false for backwards compatibility reasons but it's recommended to set this to true.
+
+**Warning! events will have null as the byPlayer argument when the event is caused by the host.**
+
 
 ## RoomObject
 RoomObject is the main interface which lets you control the room and listen to it's events
