@@ -55,3 +55,5 @@ Set's the room's ball-kick ratelimit.
 `rate` works like min but lets players save up extra kicks to use them later depending on the value of `burst`.
 
 `burst` is how many extra kicks a player can save up.
+
+Example: `/kick_ratelimit 2 15 3` If a player spams kick he'll kick every 2 frames for the first 4 kicks and after that he'll be limited to one kick every 15 frames ( which is 4 kicks per second ). If the player doesn't kick for 1 second he'll save enough for another burst of 4 kicks.
