@@ -54,3 +54,12 @@ In javascript the collision logic can be expressed as:
 (objA.cGroup & objB.cMask!= 0) && (objB.cGroup & objA.cMask != 0)
 ```
 Do not confuse `&` operator with `&&`, the former is a bitwise operator while the latter is boolean.
+
+***
+
+## Player disc cMask
+Player's cMask is always set to `ball`, `red`, `blue` and `wall`.
+
+During kickOff players will also have `redKO` or `blueKO` in their cMask depending on which team the kickoff belongs to.
+
+It is not possible to modify a player's cMask (but it is possible to modify it's cGroup)
