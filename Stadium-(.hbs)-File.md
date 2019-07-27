@@ -8,17 +8,21 @@ A HaxBall stadium file is a text file with json5 format which contains a single 
 
 StadiumObjects are the root object of a stadium file.
 
+
 ### `name : string`
 
 The name of the stadium.
+
 
 ### `cameraWidth : float`
 
 The width of a rectangle centered in coordinates <0,0> in which the camera will be contained. The camera follows the player and ball until it reaches the bounds of this rectanngle.
 
+
 ### `cameraHeight : float`
 
 The height of a rectangle centered in coordinates <0,0> in which the camera will be contained. The camera follows the player and ball until it reaches the bounds of this rectanngle.
+
 
 ### `maxViewWidth : float`
 
@@ -27,6 +31,7 @@ The maximum allowed width viewable width for the level. If the player screen wer
 Setting maxViewWidth to 0 disables this feature.
 
 Default value: 0
+
 
 ### `cameraFollow : string`
 
@@ -38,9 +43,11 @@ If set to "ball" the camera will follow the average position between the player 
 
 Default value: "ball"
 
+
 ### `spawnDistance : float`
 
-The distance from <0,0> at which the teams will spawn during kickoff.
+The distance from <0,0> at which the teams will spawn during kickoff. This value is ignored if `redSpawnPoints` or `blueSpawnPoints` are not empty.
+
 
 ### `canBeStored : Boolean`
 
@@ -48,9 +55,22 @@ This value defines whether this stadium can be stored with the /store command.
 
 Default value: true
 
+
+### `kickoffReset : String`
+
+Can be set to either `"full"` or `"partial"`.
+
+When set to `"partial"` only the ball and player discs are reset for the kickoff.
+
+When set to `"full"` all discs will be reset for the kickoff.
+
+Default value: `"partial"`
+
+
 ### `bg : BackgroundObject`
 
 An object describing the background for the stadium.
+
 
 ### `traits : TraitsObject`
 
@@ -76,6 +96,27 @@ List of discs.
 
 List of planes.
 
+### `joints : Joint[]`
+
+List of joints.
+
+
+### `redSpawnPoints : float[][]`
+List of spawn points used for the red team kickoff.
+
+If the list is empty then the default spawn behaviour is employed.
+
+When a player is moved into a team after a game has started he will be positioned in the last point in this list. (Unless the list is empty in which case the old spawn behaviour is employed)
+
+Example: `"redSpawnPoints" : [[100, 0], [100, 30], [100, -30], [100, 60], [100, -60], [130,0]]`
+
+Default value: `[]`
+
+
+### `blueSpawnPoints : float[][]`
+Same as `redSpawnPoints` but for the blue team.
+
+
 ### `playerPhysics : PlayerPhysics`
 
 Object describing the player physics.
@@ -84,7 +125,9 @@ If omitted player default player physics will be used.
 
 ### `ballPhysics : Disc`
 
-Disc used to create the ball.
+The Disc used to create the ball. The collision flags "kick" and "score" will be automatically added.
+
+Setting ballPhysics to the string "disc0" will instead use the first disc as the ball. In this case the cGroup will be left unmodified.
 
 If omitted default ball physics will be used.
 
@@ -271,6 +314,8 @@ Discs are circular physical objects that are placed in the stadium, they can mov
 The starting position of the object in array form [x, y].
 ### `speed : float[]`
 The starting speed of the object in array form [x, y].
+### `gravity : float[]`
+The gravity vector of the object in array form [x, y].
 ### `radius : float`
 The radius of the disc.
 ### `invMass : float`
@@ -278,7 +323,7 @@ The inverse of the disc's mass.
 ### `damping : float`
 The damping factor of the disc.
 ### `color : Color`
-The disc fill color.
+The disc fill color. Supports "transparent" color.
 
 Default value: `"FFFFFF"`
 
@@ -298,14 +343,19 @@ A list of flags that represent this object's collision group.
 
 ## PlayerPhysics
 
-Player physics describes physical constants affecting the players.
+PlayerPhysics describes physical constants affecting the players.
 
+### `gravity : float[]`
+See Disc.gravity
 ### `bCoef : float`
 See Disc.bCoef
 ### `invMass : float`
 See Disc.invMAss
 ### `damping : float`
 See Disc.damping
+### `cGroup : float`
+See Disc.cGroup
+
 ### `acceleration : float`
 How fast a player accelerates when moving around with his keys.
 ### `kickingAcceleration : float`
@@ -314,7 +364,45 @@ Replaces acceleration when the player is holding the kick button.
 Replaces damping when the player is holding the kick button.
 ### `kickStrength : float`
 How much force the player applies to the a ball when kicking.
+### `kickback : float`
+Much like kickStrength but it's applied to the kicking player instead.
 
+
+***
+
+## Joint
+Joints are physical connections between two Discs.
+
+### `d0 : Int`
+Index of one of the two discs connected by the joint. 
+
+Note: Index 0 will be used by the ball disc if `StadiumObject.ballPhysics` is not set to `"disc0"`.
+
+### `d1 : Int`
+Index of one of the two discs connected by the joint. 
+
+Note: Index 0 will be used by the ball disc if `StadiumObject.ballPhysics` is not set to `"disc0"`.
+
+### `length : float | [min, max] | null`
+If set to null then the length will be automatically computed to match the distance between the two discs connected by the joint.
+
+If set to a float value then the join will use that as length.
+
+If set to a 2 elements array [min, max] then the joint will have a min length and max length. The joint will apply no forces if the distance between the discs is inside of that range.
+
+Default value: `null`
+
+### `strength : float | "rigid"`
+If set to `"rigid"` then the joint acts like a solid.
+
+If set to a float value then the joint will act like a spring.
+
+Default value: `"rigid"`
+
+### `color : Color`
+The color of the joint. Supports "transparent" color.
+
+Default value: `"000000"` (black)
 
 ***
 
