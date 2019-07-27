@@ -314,3 +314,20 @@ Replaces acceleration when the player is holding the kick button.
 Replaces damping when the player is holding the kick button.
 ### `kickStrength : float`
 How much force the player applies to the a ball when kicking.
+
+
+***
+
+## Color
+
+A color can be either `"transparent"`, a string with hex values `"RRGGBB"` or an array of integer values `[Red,Green,Blue]`.
+
+Examples:
+
+```json
+"color": "transparent" // Make color invisible / transparent
+
+"color": "FF0000" // Make color red
+
+"color": [0,200,0] // Make color green.
+```
