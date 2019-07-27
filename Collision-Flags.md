@@ -47,10 +47,8 @@ cMask stands for collision mask. This property expresses which groups an object 
 
 Object A and B will collide if and only if the intersection of A.cGroup and B.cMask is not empty **AND** the intersection of B.cGroup and A.cMask is not empty.
 
-In javascript this would be expressed as:
+Haxball expresses collision groups and mask as [Bit Fields](https://en.wikipedia.org/wiki/Bit_field) in the Headless Host API.
 ```js
 (objA.cGroup & objB.cMask!= 0) && (objB.cGroup & objA.cMask != 0)
 ```
 Do not confuse `&` operator with `&&`, the former is a bitwise operator while the latter is boolean.
-
-Haxball expresses collision groups and mask as [Bit Fields](https://en.wikipedia.org/wiki/Bit_field) in the Headless Host API.
