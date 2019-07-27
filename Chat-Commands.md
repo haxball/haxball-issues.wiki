@@ -47,7 +47,7 @@ Causes the game to extrapolate by a certain amount of milliseconds. It can be us
 
 It is recommended to leave this at 0 unless you have input delay.
 
-### `/kick_reatelimit <min> <rate> <burst>
+### `/kick_ratelimit <min> <rate> <burst>
 Set's the room's ball-kick ratelimit.
 
 `min` is the minimum number of logic-frames between two kicks. It is impossible to kick faster than this.
