@@ -492,6 +492,12 @@ Event called when the stadium is changed.
 Event called when the room link is obtained.
 
 
+### `onKickRateLimitSet`
+`onKickRateLimitSet(byPlayer : PlayerObject, min : Int, rate : Int, burst : Int)`
+
+Event called when the kick rate is set.
+
+
 
 ## PlayerObject
 PlayerObject holds information about a player
