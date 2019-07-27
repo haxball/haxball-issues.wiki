@@ -2,6 +2,34 @@ Collision flags are what haxball's physics uses to determine which objects colli
 
 Each flag represents a group or category.
 
+## Flags
+### ball
+This is the default collision group of the ball.
+### red
+This layer is automatically added to players of the red team.
+### blue
+This layer is automatically added to players of the blue team.
+### redKO
+This layer represents kickoff barriers that become active during kickOff for the red team.
+### blueKO
+This layer represents kickoff barriers that become active during kickOff for the blue team.
+### wall
+This is the default collision group for vertexes segments and planes.
+### all
+Represents a set including `ball`, `red`, `blue`, `redKO`, `blueKO` and `wall`
+### kick
+Objects with this flag in their `cGroup` will become kickable by the players.
+### score
+Objects with this flag in their `cGroup` will score goals if they cross a goal line.
+### c0
+Has no special meaning and can be used for any purpose
+### c1
+Has no special meaning and can be used for any purpose
+### c2
+Has no special meaning and can be used for any purpose
+### c3
+Has no special meaning and can be used for any purpose
+
 Physical objects like discs vertexes segments and planes have two sets of flags: cGroup and cMask.
 
 ### cGroup
