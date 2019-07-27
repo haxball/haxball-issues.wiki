@@ -30,6 +30,10 @@ Has no special meaning and can be used for any purpose
 ### c3
 Has no special meaning and can be used for any purpose
 
+
+***
+
+## cGroup and cMask
 Physical objects like discs vertexes segments and planes have two sets of flags: cGroup and cMask.
 
 ### cGroup
