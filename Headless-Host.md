@@ -44,6 +44,9 @@ room.onPlayerLeave = function(player) {
 }
 ```
 
+
+***
+
 ## RoomConfigObject
 RoomConfig is passed to HBInit to configure the room, all values are optional.
 ### `roomName : string`
@@ -71,9 +74,9 @@ Default value is false for backwards compatibility reasons but it's recommended 
 
 **Warning! events will have null as the byPlayer argument when the event is caused by the host, so make sure to check for null values!**
 
+
+
 ***
-
-
 
 ## RoomObject
 RoomObject is the main interface which lets you control the room and listen to it's events
@@ -506,6 +509,8 @@ Event called when the kick rate is set.
 
 
 
+***
+
 ## PlayerObject
 PlayerObject holds information about a player
 
@@ -533,6 +538,10 @@ A string that uniquely identifies the player's connection, if two players join u
 
 This property is only set in the RoomObject.onPlayerJoin event.
 
+
+
+***
+
 ## ScoresObject
 ScoresObject holds information relevant to the current game scores
 ### `red : int`
@@ -546,6 +555,9 @@ The score limit for the game.
 ### `timeLimit : float`
 The time limit for the game.
 
+
+***
+
 ## TeamID
 TeamID are int values:
 ```
@@ -554,6 +566,8 @@ Red Team: 1
 Blue Team: 2
 ```
 
+
+***
 
 ## DiscPropertiesObject
 DiscPropertiesObject holds information about a game physics disc.
