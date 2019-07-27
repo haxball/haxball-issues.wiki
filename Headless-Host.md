@@ -56,6 +56,8 @@ If true the room will appear in the room list.
 GeoLocation override for the room.
 ### `token : String`
 Can be used to skip the recaptcha by setting it to a token that can be obtained [here](https://www.haxball.com/headlesstoken)
+### `noPlayer : Bool`
+If set to true the room player list will be empty. Events produced by the host will have null as `byPlayer`.
 
 These tokens will expire after a few minutes.
 
