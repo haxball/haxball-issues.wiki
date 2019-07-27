@@ -43,6 +43,8 @@ For example, normally players belong to the "blue" or "red" groups while segment
 ### cMask
 cMask stands for collision mask. This property expresses which groups an object can collide with. Usually this is set to "all" meaning it can collide with almost any other object.
 
+### Collision logic
+
 Object A and B will collide if and only if the intersection of A.cGroup and B.cMask is not empty **AND** the intersection of B.cGroup and A.cMask is not empty.
 
 In javascript this would be expressed as:
