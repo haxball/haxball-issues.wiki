@@ -67,43 +67,72 @@ Default value is false for backwards compatibility reasons but it's recommended 
 ## RoomObject
 RoomObject is the main interface which lets you control the room and listen to it's events
 
-### `sendChat(message : string, targetId? : Int) : void`
+
+
+### `sendChat`
+`sendChat(message : string, targetId? : Int) : void`
 
 Sends a chat message using the host player
 
 If targetId is null or undefined the message is sent to all players. If targetId is defined the message is sent only to the player with a matching id.
 
-### `setPlayerAdmin(playerID : int, admin : bool) : void`
+
+
+### `setPlayerAdmin`
+`setPlayerAdmin(playerID : int, admin : bool) : void`
 
 Changes the admin status of the specified player
 
-### `setPlayerTeam(playerID : int, team : int) : void`
+
+
+### `setPlayerTeam`
+`setPlayerTeam(playerID : int, team : int) : void`
 
 Moves the specified player to a team
 
-### `kickPlayer(playerID : int, reason : string, ban : bool) : void`
+
+
+### `kickPlayer`
+`kickPlayer(playerID : int, reason : string, ban : bool) : void`
 
 Kicks the specified player from the room
 
-### `clearBan(playerId : int) : void`
+
+
+### `clearBan`
+`clearBan(playerId : int) : void`
 
 Clears the ban for a playerId that belonged to a player that was previously banned.
 
-### `clearBans() : void`
+
+
+### `clearBans`
+`clearBans() : void`
 
 Clears the list of banned players.
 
-### `setScoreLimit(limit : int) : void`
+
+
+### `setScoreLimit`
+`setScoreLimit(limit : int) : void`
+
 Sets the score limit of the room
 
 If a game is in progress this method does nothing.
 
-### `setTimeLimit(limitInMinutes : int) : void`
+
+
+### `setTimeLimit`
+`setTimeLimit(limitInMinutes : int) : void`
+
 Sets the time limit of the room. The limit must be specified in number of minutes.
 
 If a game is in progress this method does nothing.
 
-### `setCustomStadium(stadiumFileContents : string) : void`
+
+
+### `setCustomStadium`
+`setCustomStadium(stadiumFileContents : string) : void`
 
 Parses the stadiumFileContents as a .hbs stadium file and sets it as the selected stadium.
 
@@ -111,66 +140,119 @@ There must not be a game in progress, If a game is in progress this method does 
 
 See example [here](https://github.com/haxball/haxball-issues/blob/master/headless/examples/setCustomStadium.js).
 
-### `setDefaultStadium(stadiumName : string) : void`
+
+
+### `setDefaultStadium`
+`setDefaultStadium(stadiumName : string) : void`
 
 Sets the selected stadium to one of the default stadiums. The name must match exactly (case sensitive)
 
 There must not be a game in progress, If a game is in progress this method does nothing
 
-### `setTeamsLock(locked : bool) : void`
+
+
+### `setTeamsLock`
+`setTeamsLock(locked : bool) : void`
+
 Sets the teams lock. When teams are locked players are not able to change team unless they are moved by an admin.
 
-### `setTeamColors(team : TeamID, angle : float, textColor : int, colors : []int) : void`
+
+
+### `setTeamColors`
+`setTeamColors(team : TeamID, angle : float, textColor : int, colors : []int) : void`
+
 Sets the colors of a team.
 
 Colors are represented as an integer, for example a pure red color is `0xFF0000`.
 
-### `startGame() : void`
+
+
+### `startGame`
+`startGame() : void`
 
 Starts the game, if a game is already in progress this method does nothing
 
-### `stopGame() : void`
+
+
+### `stopGame`
+`stopGame() : void`
 
 Stops the game, if no game is in progress this method does nothing
 
-### `pauseGame(pauseState : bool)`
+
+
+### `pauseGame`
+`pauseGame(pauseState : bool)`
 
 Sets the pause state of the game. true = paused and false = unpaused
 
-### `getPlayer(playerId : Int) : PlayerObject`
+
+
+### `getPlayer`
+`getPlayer(playerId : Int) : PlayerObject`
 
 Returns the player with the specified id. Returns null if the player doesn't exist.
 
-### `getPlayerList() : PlayerObject[]`
+
+
+### `getPlayerList`
+`getPlayerList() : PlayerObject[]`
 
 Returns the current list of players
 
-### `getScores() : ScoresObject`
+
+
+### `getScores`
+`getScores() : ScoresObject`
 
 If a game is in progress it returns the current score information. Otherwise it returns null
 
-### `getBallPosition() : {"x": float, "y": float}`
+
+
+### `getBallPosition`
+`getBallPosition() : {"x": float, "y": float}`
+
 Returns the ball's position in the field or null if no game is in progress.
 
-### `startRecording() : void`
+
+
+### `startRecording`
+`startRecording() : void`
+
 Starts recording of a haxball replay.
 
 Don't forget to call stop recording or it will cause a memory leak.
 
-### `stopRecording() : Uint8Array`
+
+
+### `stopRecording`
+`stopRecording() : Uint8Array`
+
 Stops the recording previously started with startRecording and returns the replay file contents as a Uint8Array.
 
 Returns null if recording was not started or had already been stopped.
 
-### `setPassword(pass : string) : void`
+
+
+### `setPassword`
+`setPassword(pass : string) : void`
+
 Changes the password of the room, if pass is null the password will be cleared.
 
-### `reorderPlayers( playerIdList : Array<Int>, moveToTop : Bool) : void`
+
+
+### `reorderPlayers`
+`reorderPlayers( playerIdList : Array<Int>, moveToTop : Bool) : void`
+
 First all players listed are removed, then they are reinserted in the same order they appear in the playerIdList.
 
 If moveToTop is true players are inserted at the top of the list, otherwise they are inserted at the bottom of the list.
 
-### `sendAnnouncement(msg:String, targetId?:Int, color?:Int, style?:String, sound?:Int)`
+
+
+### `sendAnnouncement`
+`sendAnnouncement(msg:String, targetId?:Int, color?:Int, style?:String, sound?:Int)`
+
 Sends a host announcement with msg as contents. Unlike sendChat announcement will work without a host player and has a larger limit on the number of characters.
 
 If targetId is null or undefined the message is sent to all players, otherwise it's sent only to the player with matching targetId.
@@ -185,75 +267,149 @@ If style is null or undefined `"normal"` style will be used.
 
 If sound is set to 0 the announcement will produce no sound. If sound is set to 1 the announcement will produce a normal chat sound. If set to 2 it will produce a notification sound.
 
-### `onPlayerJoin(player : PlayerObject) : void`
+
+
+### `onPlayerJoin`
+`onPlayerJoin(player : PlayerObject) : void`
+
 Event called when a new player joins the room.
 
-### `onPlayerLeave(player : PlayerObject) : void`
+
+
+### `onPlayerLeave`
+`onPlayerLeave(player : PlayerObject) : void`
+
 Event called when a player leaves the room.
 
-### `onTeamVictory(scores : ScoresObject) : void`
+
+
+### `onTeamVictory`
+`onTeamVictory(scores : ScoresObject) : void`
+
 Event called when a team wins.
 
-### `onPlayerChat(player : PlayerObject, message : String) : bool`
+
+
+### `onPlayerChat`
+`onPlayerChat(player : PlayerObject, message : String) : bool`
+
 Event called when a player sends a chat message.
 
 The event function can return `false` in order to filter the chat message. This prevents the chat message from reaching other players in the room.
 
-### `onPlayerBallKick(player : PlayerObject) : void`
+
+
+### `onPlayerBallKick`
+`onPlayerBallKick(player : PlayerObject) : void`
+
 Event called when a player kicks the ball.
 
-### `onTeamGoal(team : TeamID) : void`
+
+
+### `onTeamGoal`
+`onTeamGoal(team : TeamID) : void`
+
 Event called when a team scores a goal.
 
-### `onGameStart(byPlayer : PlayerObject) : void`
+
+
+### `onGameStart`
+`onGameStart(byPlayer : PlayerObject) : void`
+
 Event called when a game starts.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onGameStop(byPlayer : PlayerObject) : void`
+
+
+### `onGameStop`
+`onGameStop(byPlayer : PlayerObject) : void`
+
 Event called when a game stops.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onPlayerAdminChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+
+
+### `onPlayerAdminChange`
+`onPlayerAdminChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+
 Event called when a player's admin rights are changed.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onPlayerTeamChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+
+
+### `onPlayerTeamChange`
+`onPlayerTeamChange(changedPlayer : PlayerObject, byPlayer : PlayerObject) : void`
+
 Event called when a player team is changed.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onPlayerKicked(kickedPlayer : PlayerObject, reason : string, ban : bool, byPlayer : PlayerObject) : void`
+
+
+### `onPlayerKicked`
+`onPlayerKicked(kickedPlayer : PlayerObject, reason : string, ban : bool, byPlayer : PlayerObject) : void`
+
 Event called when a player has been kicked from the room. This is always called after the onPlayerLeave event.
 
 `byPlayer` is the player which caused the event (can be null if the event wasn't caused by a player).
 
-### `onGameTick() : void`
+
+
+### `onGameTick`
+`onGameTick() : void`
+
 Event called once for every game tick (happens 60 times per second). This is useful if you want to monitor the player and ball positions without missing any ticks.
 
 This event is not called if the game is paused or stopped.
 
-### `onGamePause(byPlayer : PlayerObject) : void`
+
+
+### `onGamePause`
+`onGamePause(byPlayer : PlayerObject) : void`
+
 Event called when the game is paused.
 
-### `onGameUnpause(byPlayer : PlayerObject) : void`
+
+
+### `onGameUnpause`
+`onGameUnpause(byPlayer : PlayerObject) : void`
+
 Event called when the game is unpaused.
 
 After this event there's a timer before the game is fully unpaused, to detect when the game has really resumed you can listen for the first onGameTick event after this event is called.
 
-### `onPositionsReset() : void`
+
+
+### `onPositionsReset`
+`onPositionsReset() : void`
+
 Event called when the players and ball positions are reset after a goal happens.
 
-### `onPlayerActivity(player : PlayerObject) : void`
+
+
+### `onPlayerActivity`
+`onPlayerActivity(player : PlayerObject) : void`
+
 Event called when a player gives signs of activity, such as pressing a key. This is useful for detecting inactive players.
 
-### `onStadiumChange(newStadiumName : string, byPlayer : PlayerObject ) : void`
+
+
+### `onStadiumChange`
+`(newStadiumName : string, byPlayer : PlayerObject ) : void`
+
 Event called when the stadium is changed.
 
-### `onRoomLink(url : string) : void`
+
+
+### `onRoomLink`
+`onRoomLink(url : string) : void`
+
 Event called when the room link is obtained.
+
+
 
 ## PlayerObject
 PlayerObject holds information about a player
