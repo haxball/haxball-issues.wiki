@@ -1,4 +1,4 @@
-## Not yet released
+## 29/07/2019
 
 * Added `RoomObject.CollisionFlags`
 * Added `RoomObject.getDiscCount`
