@@ -1,5 +1,3 @@
-# Input Lag
-
 Input lag is the name for the delay between you doing some input (like pressing the key or moving the mouse) and some action manifesting in the screen.
 
 Unfortunately input lag is not directly under the control of web apps, browsers have inherent input lag. You can measure your browser's input lag using this site: https://basro.github.io/input-lag-measuring-tool/
