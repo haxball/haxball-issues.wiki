@@ -21,6 +21,6 @@ Luckily, there is a launch setting for chromium-based browsers that seems to gre
 
 ## chrome.exe --disable-gpu-vsync
 
-Alternatively there's also `--disable-gpu-vsync`, which does not remove the browser's frame limit but seems to also reduce input lag by at least a frame in the computer I've tested with.
+Alternatively there's also `--disable-gpu-vsync`, which does not remove the browser's frame limit but seems to also reduce input lag by at least one frame in the computer I've tested with.
 
 The usage instructions are the same as with `--disable-frame-rate-limit` but instead add `--disable-gpu-vsync` at the end of the shortcut `Target` field instead.
