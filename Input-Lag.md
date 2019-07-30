@@ -19,3 +19,8 @@ Luckily, there is a launch setting for chromium-based browsers that seems to gre
 5. Make sure to close any instances of chrome and then execute the shortcut.
 6. Open the [input lag measuring tool](https://basro.github.io/input-lag-measuring-tool/) and verify that the FPS is higher than normal, then measure your input lag with it again, it should now be lower.
 
+## chrome.exe --disable-gpu-vsync
+
+Alternatively there's also `--disable-gpu-vsync`, which does not remove the browser's frame limit but seems to also reduce input lag by at least a frame in the computer I've tested with.
+
+The usage instructions are the same as with `--disable-frame-rate-limit` but instead add `--disable-gpu-vsync` at the end of the shortcut `Target` field instead.
