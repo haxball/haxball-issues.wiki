@@ -331,7 +331,7 @@ Same as setDiscProperties but targets the disc belonging to a player with the gi
 
 
 ### `getPlayerDiscProperties`
-`getPlayerDiscProperties( discIndex : Int ) : DiscPropertiesObject`
+`getPlayerDiscProperties( playerId : Int ) : DiscPropertiesObject`
 
 Same as getDiscProperties but targets the disc belonging to a player with the given Id.
 
