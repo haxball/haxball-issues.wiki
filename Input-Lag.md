@@ -17,5 +17,5 @@ Luckily, there is a launch setting for chromium-based browsers that seems to gre
 3. Right click the shortcut file and select `Properties`.
 4. Add --disable-frame-rate-limit at the end of the `Target` field.
 5. Make sure to close any instances of chrome and then execute the shortcut.
-6. Open the [input lag measuring tool](https://basro.github.io/input-lag-measuring-tool/) and verify that the FPS is higher than normal, then measure your input lag with it again, should now be lower.
+6. Open the [input lag measuring tool](https://basro.github.io/input-lag-measuring-tool/) and verify that the FPS is higher than normal, then measure your input lag with it again, it should now be lower.
 
