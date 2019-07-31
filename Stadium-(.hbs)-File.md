@@ -347,10 +347,12 @@ PlayerPhysics describes physical constants affecting the players.
 
 ### `gravity : float[]`
 See Disc.gravity
-### `bCoef : float`
-See Disc.bCoef
+### `radius : float`
+See Disc.radius
 ### `invMass : float`
 See Disc.invMAss
+### `bCoef : float`
+See Disc.bCoef
 ### `damping : float`
 See Disc.damping
 ### `cGroup : float`
