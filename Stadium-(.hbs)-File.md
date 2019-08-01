@@ -355,7 +355,7 @@ See Disc.invMAss
 See Disc.bCoef
 ### `damping : float`
 See Disc.damping
-### `cGroup : float`
+### `cGroup : string[]`
 See Disc.cGroup
 
 ### `acceleration : float`
