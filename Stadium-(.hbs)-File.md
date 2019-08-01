@@ -56,7 +56,7 @@ This value defines whether this stadium can be stored with the /store command.
 Default value: true
 
 
-### `kickoffReset : String`
+### `kickOffReset : String`
 
 Can be set to either `"full"` or `"partial"`.
 
