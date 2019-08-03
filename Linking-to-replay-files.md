@@ -1,4 +1,4 @@
-You can link to replay files hosted in your own site. This kind of link will continue to work even between haxball backwards-incompatible updates.
+You can link to replay files hosted in your own site. This kind of link will continue to work even between backwards-incompatible updates.
 
 ## Example
 [https://www.haxball.com/replay?v=3#https://haxball.github.io/haxball-replays/sample_replay.hbr2](https://www.haxball.com/replay?v=3#https://haxball.github.io/haxball-replays/sample_replay.hbr2)
