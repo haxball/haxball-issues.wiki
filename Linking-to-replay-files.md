@@ -7,7 +7,7 @@ You can link to replay files hosted in your own site. This kind of link will con
 
 `https://www.haxball.com/replay?v=` **replayer_version** `#` **url_to_replay_file**
 
-**replayer_version**: This is an integer that lets haxball know which replayer to use for this file, the version changes with each backwards incompatible update. Read below how to know what the replay version of a replay file is.
+**replayer_version**: This is an integer that lets haxball know which replayer to use for this file, the version changes with each backwards incompatible update. Read below how to know what the replay version of a .hbr2 file is.
 
 **url_to_replay_file**: This is the url to your replay file.
 
