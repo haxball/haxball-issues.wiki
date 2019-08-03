@@ -9,7 +9,7 @@ You can link to replay files hosted in your own site. This kind of link will con
 
 **replayer_version**: This is an integer that lets haxball know which replayer to use for this file, the version changes with each backwards incompatible update. Read below how find out the version of a .hbr2 file.
 
-**url_to_replay_file**: This is the url to your replay file.
+**url_to_replay_file**: This is the url to your .hbr2 file.
 
 ## Obtaining the replay version of a .hbr2 file
 
