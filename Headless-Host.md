@@ -288,11 +288,11 @@ If sound is set to 0 the announcement will produce no sound. If sound is set to 
 
 Sets the room's kick rate limits.
 
-min is the minimum amount of frames between two kicks by the same player. Players wont be able to kick more frequently than this number of frames.
+`min` is the minimum number of logic-frames between two kicks. It is impossible to kick faster than this.
 
-rate is the allowed amount of frames between two kicks, but unlike min rate a player to save up more kicks and spend them later all at once depending on the burst value.
+`rate` works like `min` but lets players save up extra kicks to use them later depending on the value of burst.
 
-burst determines how many extra kicks the player is able to save up.
+`burst` determines how many extra kicks the player is able to save up.
 
 
 
