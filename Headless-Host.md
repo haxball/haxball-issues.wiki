@@ -324,7 +324,7 @@ Gets the properties of the disc at discIndex. Returns null if discIndex is out o
 
 
 ### `setPlayerDiscProperties`
-`setDiscProperties( playerId : Int, properties : DiscPropertiesObject )`
+`setPlayerDiscProperties( playerId : Int, properties : DiscPropertiesObject )`
 
 Same as setDiscProperties but targets the disc belonging to a player with the given Id.
 
