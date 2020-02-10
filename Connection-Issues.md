@@ -18,6 +18,12 @@ Some ad blockers or extensions will prevent webrtc from connecting, see if disab
 ### Try with a different browser
 If you normally use Chrome, try installing Firefox and trying with that. If you use Firefox then try installing Chrome.
 
+### Disable Chrome Flag 'Anonymize local IPs exposed by WebRTC'
+
+If your computer has a public internet ip then this privacy feature can cause problems connecting to others.
+
+Go to the url `chrome://flags/` and disable the feature called 'Anonymize local IPs exposed by WebRTC'.
+
 ### Try to find a NAT setting in your router
 Some routers allow you to configure the NAT behaviour, the name of this setting can vary between routers. Look for the words:
 * full-cone
