@@ -5,6 +5,12 @@ It is only controllable through a javascript API.
 
 You can load the headless host [here](https://html5.haxball.com/headless)
 
+# Connectivity warning
+
+If you are hosting on a VPS using Chrome version 78 or greater it is required to disable the Local IP WebRTC Anonymization feature for the host to work.
+
+Run chrome with the command flag `--disable-features=WebRtcHideLocalIpsWithMdns` to disable the feature.
+
 # API
 When haxball headless host is done loading it will set `window.HBInit` and call the function `window.onHBLoaded`
 
