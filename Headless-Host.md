@@ -261,6 +261,13 @@ Changes the password of the room, if pass is null the password will be cleared.
 
 
 
+### `setRequireRecaptcha`
+`setRequireRecaptcha(required : bool) : void`
+
+Activates or deactivates the recaptcha requirement to join the room.
+
+
+
 ### `reorderPlayers`
 `reorderPlayers( playerIdList : Array<Int>, moveToTop : Bool) : void`
 
