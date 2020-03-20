@@ -35,6 +35,9 @@ Sets the password for the room. Only the host can use this command.
 ### `/clear_password`
 Clears the password of the room. Only the host can use this command.
 
+### `/recaptcha <on|off>`
+Activates or deactivates the recaptcha requirement to join the room. Only the host can use this command.
+
 ### `/clear_bans`
 Clears the banned player list. Only the host can use this command.
 
