@@ -1,3 +1,7 @@
+## 20/03/2019
+
+* Added `RoomObject.setRequireRecaptcha`
+
 ## 29/07/2019
 
 * Added `RoomObject.CollisionFlags`
