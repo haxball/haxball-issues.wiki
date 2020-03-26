@@ -24,6 +24,12 @@ If your computer has a public internet ip then this privacy feature can cause pr
 
 Go to the url `chrome://flags/` and disable the feature called 'Anonymize local IPs exposed by WebRTC'.
 
+### Whitelist on Firefox obfuscate host addresses
+
+If you're on Firefox 74 or later, go to about:config and find media.peerconnection.ice.obfuscate_host_addresses.whitelist.
+
+Edit or double-click to add www.haxball.com domain.
+
 ### Try to find a NAT setting in your router
 Some routers allow you to configure the NAT behaviour, the name of this setting can vary between routers. Look for the words:
 * full-cone
