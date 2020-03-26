@@ -26,7 +26,7 @@ Go to the url `chrome://flags/` and disable the feature called 'Anonymize local 
 
 ### Whitelist on Firefox obfuscate host addresses
 
-If you're on Firefox 74 or later, go to about:config and find media.peerconnection.ice.obfuscate_host_addresses.whitelist.
+If you're on Firefox 74 or later, go to about:config and find `media.peerconnection.ice.obfuscate_host_addresses.whitelist`.
 
 Edit or double-click to add www.haxball.com domain.
 
