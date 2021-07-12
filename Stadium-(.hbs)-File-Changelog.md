@@ -1,6 +1,6 @@
 ## 29/07/2019
 
-* Added `StadiumObject.redSpawnPoints` and `StadiumObject.blueSpoinPoints` which let you configure where players will spawn during kickoff and when added to the game.
+* Added `StadiumObject.redSpawnPoints` and `StadiumObject.blueSpawnPoints` which let you configure where players will spawn during kickoff and when added to the game.
 * Added `StadiumObject.kickOffReset` which lets you configure the kickoff reset behaviour to reset all discs instead of just the ball and players.
 * Disc.color can now be set to "transparent".
 * `StadiumObject.ballPhysics` can now be set to "disc0" which makes the game consider the first disc in the `StadiumObject.discs` list as the ball. The discs list must not be empty.
