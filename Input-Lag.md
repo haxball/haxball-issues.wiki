@@ -21,9 +21,8 @@ Luckily, there is a launch setting for chromium-based browsers that seems to gre
 
 ![image](https://user-images.githubusercontent.com/1387293/235972632-00237a7f-a4c2-4aa1-9017-131451a090b8.png)
 
+### About --use-angle=d3d9
 
-## chrome.exe --disable-gpu-vsync
+On windows chrome will normally uses Direct3D 11 as it's rendered. However, when running with frame rate limit disabled this renderer will freeze when playing HaxBall. Switching to the Direct3D 9 rendered fixes the problem which is why this flag is added.
 
-Alternatively there's also `--disable-gpu-vsync`, which does not remove the browser's frame limit but seems to also reduce input lag by at least one frame in the computer I've tested with.
-
-The usage instructions are the same as with `--disable-frame-rate-limit` but instead add `--disable-gpu-vsync` at the end of the shortcut `Target` field instead.
+If you are in some other OS like Linux or MacOS you should not add this flag.
