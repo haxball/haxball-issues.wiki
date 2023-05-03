@@ -6,7 +6,9 @@ You can measure your browser's input lag using this site: https://basro.github.i
 
 Luckily, there is a launch setting for chromium-based browsers that seems to greatly reduce input lag.
 
-## chrome.exe --disable-frame-rate-limit --use-angle=d3d9
+## disable-frame-rate-limit
+
+`chrome.exe --disable-frame-rate-limit --use-angle=d3d9`
 
 **Warning: this setting will uncap the framerate of your chrome browser making it use a lot of CPU and GPU resources. Only use this setting when playing haxball, disable it during regular browsing.**
 
