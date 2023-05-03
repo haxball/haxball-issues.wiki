@@ -23,6 +23,6 @@ Luckily, there is a launch setting for chromium-based browsers that seems to gre
 
 ### About --use-angle=d3d9
 
-On windows chrome will normally uses Direct3D 11 as it's rendered. However, when running with frame rate limit disabled this renderer will freeze when playing HaxBall. Switching to the Direct3D 9 rendered fixes the problem which is why this flag is added.
+On windows chrome will normally uses Direct3D 11 as it's renderer. However, when running with frame rate limit disabled this renderer will freeze when playing HaxBall. Switching to the Direct3D 9 rendered fixes the problem which is why this flag is added.
 
 If you are in some other OS like Linux or MacOS you should not add this flag.
