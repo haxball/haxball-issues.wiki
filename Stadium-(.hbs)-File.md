@@ -14,12 +14,12 @@ StadiumObjects are the root object of a stadium file.
 The name of the stadium.
 
 
-### `cameraWidth : float`
+### `width: float`
 
 The width of a rectangle centered in coordinates <0,0> in which the camera will be contained. The camera follows the player and ball until it reaches the bounds of this rectanngle.
 
 
-### `cameraHeight : float`
+### `height: float`
 
 The height of a rectangle centered in coordinates <0,0> in which the camera will be contained. The camera follows the player and ball until it reaches the bounds of this rectanngle.
 
