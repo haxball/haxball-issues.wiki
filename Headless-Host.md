@@ -523,6 +523,11 @@ Event called when the room link is obtained.
 Event called when the kick rate is set.
 
 
+### `onTeamsLockChange`
+`onTeamsLockChange(locked: bool, byPlayer : PlayerObject)`
+
+Event called when the teams lock setting is changed.
+
 
 ***
 
