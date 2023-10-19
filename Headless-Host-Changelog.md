@@ -1,3 +1,7 @@
+## 19/10/2023
+
+* Added `RoomObject.onTeamsLockChange`
+
 ## 20/03/2019
 
 * Added `RoomObject.setRequireRecaptcha`
