@@ -72,9 +72,35 @@ Default value: `"partial"`
 An object describing the background for the stadium.
 
 
-### `traits : TraitsObject`
+### `traits : Map<string, TraitValues>`
 
-A map of traits. See TraitsObject documentation for an explanation of usage.
+A map of named traits. TraitValues is an object that will define the default values of any object that references that trait with it's "trait" property.
+
+This is useful when manually writing a stadium file to avoid repeating yourself.
+
+The traits applied while loading the stadium and are not preserved internally, it does not make the stadium data smaller over the network for example.
+
+Example:
+
+```json
+"traits" : {
+  "ballArea" : { "vis" : false, "bCoef" : 1, "cMask" : ["ball"] },
+  "goalPost" : { "radius" : 8, "invMass" : 0, "bCoef" : 0.5 },
+  "goalNet" : { "vis" : true, "bCoef" : 0.1, "cMask" : ["ball"] }, 
+  "kickOffBarrier" : { "vis" : false, "bCoef" : 0.1, "cGroup" : ["redKO", "blueKO"], "cMask" : ["red", "blue"] },
+}
+```
+
+It can then be referenced by other objects by using the "trait" property.
+```json5
+"segments" : [
+  { "v0" : 0, "v1" : 1, "trait" : "ballArea" },
+  { "v0" : 2, "v1" : 3, "trait" : "ballArea" },
+  { "v0" : 4, "v1" : 5, "trait" : "ballArea" },
+  { "v0" : 6, "v1" : 7, "trait" : "ballArea" },
+  // ...
+]
+```
 
 ### `vertexes : Vertex[]`
 
@@ -200,6 +226,8 @@ A list of flags that represent this object's collision group.
 
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
+### `trait : string`
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
 
 ***
 
@@ -259,6 +287,9 @@ The color with which the segment will be drawn.
 
 Default value: "000000" (black)
 
+### `trait : string`
+
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
 
 ***
 
@@ -278,6 +309,9 @@ The coordinates of the second point of the line in an array form [x, y].
 
 The team the goal belongs to. Possible values: "red" or "blue"
 
+### `trait : string`
+
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
 
 ***
 
@@ -303,6 +337,9 @@ A list of flags that represent this object's collision group.
 
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
+### `trait : string`
+
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
 
 ***
 
@@ -338,6 +375,9 @@ A list of flags that represent this object's collision group.
 
 [Read more about collision flags here](https://github.com/haxball/haxball-issues/wiki/Collision-Flags).
 
+### `trait : string`
+
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
 
 ***
 
@@ -368,7 +408,6 @@ Replaces damping when the player is holding the kick button.
 How much force the player applies to the a ball when kicking.
 ### `kickback : float`
 Much like kickStrength but it's applied to the kicking player instead.
-
 
 ***
 
@@ -406,6 +445,10 @@ The color of the joint. Supports "transparent" color.
 
 Default value: `"000000"` (black)
 
+### `trait : string`
+
+A trait to use as default values for this object. See `StadiumObject` `traits` property for more info.
+
 ***
 
 ## Color
@@ -414,7 +457,7 @@ A color can be either `"transparent"`, a string with hex values `"RRGGBB"` or an
 
 Examples:
 
-```json
+```json5
 "color": "transparent" // Make color invisible / transparent
 
 "color": "FF0000" // Make color red
