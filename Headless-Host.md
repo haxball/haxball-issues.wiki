@@ -544,7 +544,7 @@ The team of the player.
 Whether the player has admin rights.
 ### `position : {"x": float, "y": float}`
 The player's position in the field, if the player is not in the field the value will be null.
-### `auth : String`
+### `auth : String | null`
 The player's public ID. Players can view their own ID's here: [https://www.haxball.com/playerauth](https://www.haxball.com/playerauth)
 
 The public ID is useful to validate that a player is who he claims to be, but can't be used to verify that a player isn't someone else. Which means it's useful for implementing user accounts, but not useful for implementing a banning system.
