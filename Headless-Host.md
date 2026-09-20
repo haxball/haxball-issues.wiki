@@ -503,6 +503,12 @@ Event called when the players and ball positions are reset after a goal happens.
 Event called when a player gives signs of activity, such as pressing a key. This is useful for detecting inactive players.
 
 
+### `onPlayerInput`
+`onPlayerInput(player : PlayerObject, prevInput: int) : void`
+
+Event called when a player changes their input.
+
+prevInput holds the input state of the player before the change, for the current input look in the PlayerObject's input property.
 
 ### `onStadiumChange`
 `(newStadiumName : string, byPlayer : PlayerObject ) : void`
