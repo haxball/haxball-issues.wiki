@@ -550,8 +550,8 @@ The team of the player.
 Whether the player has admin rights.
 ### `position : {"x": float, "y": float}`
 The player's position in the field, if the player is not in the field the value will be null.
-### `input : InputBits`
-The player's current input state (which keys are pressed).
+### `input : InputFlags`
+The player's current input state (which keys are pressed). See [InputFlags](#InputFlags).
 ### `auth : String | null`
 The player's public ID. Players can view their own ID's here: [https://www.haxball.com/playerauth](https://www.haxball.com/playerauth)
 
@@ -597,14 +597,16 @@ Blue Team: 2
 
 ***
 
-## InputBits
+## InputFlags
 Player input represented as bits of an integer.
 ```
-Up = 1
-Down = 2
-Left = 4
-Right = 8
-Kick = 16
+const InputBits = {
+  Up: 1,
+  Down: 2,
+  Left: 4,
+  Right: 8,
+  Kick: 16,
+}
 ```
 
 If you want to check only if kick button is pressed you can use bitwise and against the Kick value (16) and then check if that is not equal to 0.
