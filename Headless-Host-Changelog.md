@@ -1,3 +1,7 @@
+## 20/09/2026
+* Added `RoomObject.onPlayerInput`
+* Added `PlayerObject.input`
+
 ## 19/10/2023
 
 * Added `RoomObject.onTeamsLockChange`
