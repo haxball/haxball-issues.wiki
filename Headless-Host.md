@@ -609,10 +609,12 @@ const InputBits = {
 }
 ```
 
-If you want to check only if kick button is pressed you can use bitwise and against the Kick value (16) and then check if that is not equal to 0.
+If a player has is pressing both up and kick the InputFlag integer will be the combination (with bitwise or) of 1 and 16. (which results in 17)
+
+To check only if a specific button is pressed (for example only kick) you can use `bitwise and` `&` against the Kick value (16) and then check if that is not equal to 0.
 
 ```javascript
-const isKickPressed = (input & InputBits.Kick) != 0
+const isKickPressed = (player.input & InputBits.Kick) != 0
 ```
 
 ***
