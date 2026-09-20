@@ -544,6 +544,8 @@ The team of the player.
 Whether the player has admin rights.
 ### `position : {"x": float, "y": float}`
 The player's position in the field, if the player is not in the field the value will be null.
+### `input : int`
+The player's current input state (which keys are pressed) represented as a bit flag.
 ### `auth : String | null`
 The player's public ID. Players can view their own ID's here: [https://www.haxball.com/playerauth](https://www.haxball.com/playerauth)
 
