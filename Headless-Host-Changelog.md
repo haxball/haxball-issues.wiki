@@ -1,3 +1,6 @@
+## 24/09/2026
+* Added `RoomObject.InputFlags`
+
 ## 20/09/2026
 * Added `RoomObject.onPlayerInput`
 * Added `PlayerObject.input`
