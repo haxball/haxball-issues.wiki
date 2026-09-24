@@ -355,7 +355,18 @@ Same as getDiscProperties but targets the disc belonging to a player with the gi
 
 Gets the number of discs in the game including the ball and player discs.
 
+### `InputFlags`
+`InputFlags : InputFlagsObject`
 
+Object filled with the input flags constants that compose the player's input.
+
+Example usage:
+```js
+const player = room.getPlayer(0);
+if ( player.input & room.InputFlags.kick != 0 ) {
+  console.log("Player kick key is down");
+}
+```
 
 ### `CollisionFlags`
 `CollisionFlags : CollisionFlagsObject`
@@ -655,7 +666,7 @@ The disc's collision groups
 
 ## CollisionFlagsObject
 
-CollisionFlagsObjects contains flag constants that are used as helpers for reading and writing collision flags.
+CollisionFlagsObject contains flag constants that are used as helpers for reading and writing collision flags.
 
 The flags are `ball`, `red`, `blue`, `redKO`, `blueKO`, `wall`, `all`, `kick`, `score`, `c0`, `c1`, `c2` and `c3`
 
@@ -672,3 +683,11 @@ var hasBallFlag = (discProps.cGroup & cf.ball) != 0;
 var discProps = room.getDiscProperties(5);
 room.setDiscProperties(5, {cMask: discProps.cMask | cf.wall});
 ```
+
+***
+
+## InputFlagsObject
+
+InputFlagsObject contains flag constants that are used as helpers for reading player input flags.
+
+The flags are `up`, `down`, `left`, `right` and `kick`.
