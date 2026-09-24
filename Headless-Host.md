@@ -519,7 +519,7 @@ Event called when a player gives signs of activity, such as pressing a key. This
 
 Event called when a player changes their input.
 
-prevInput holds the input state of the player before the change, for the current input look in the PlayerObject's input property.
+`prevInput` holds the input state of the player before the change, for the current input look in the player's input property.
 
 ### `onStadiumChange`
 `(newStadiumName : string, byPlayer : PlayerObject ) : void`
@@ -561,7 +561,7 @@ The team of the player.
 Whether the player has admin rights.
 ### `position : {"x": float, "y": float}`
 The player's position in the field, if the player is not in the field the value will be null.
-### `input : InputFlags`
+### `input : int`
 The player's current input state (which keys are pressed). See [InputFlags](#InputFlags).
 ### `auth : String | null`
 The player's public ID. Players can view their own ID's here: [https://www.haxball.com/playerauth](https://www.haxball.com/playerauth)
@@ -603,29 +603,6 @@ TeamID are int values:
 Spectators: 0
 Red Team: 1
 Blue Team: 2
-```
-
-
-***
-
-## InputFlags
-Player input represented as bits of an integer.
-```
-const InputBits = {
-  Up: 1,
-  Down: 2,
-  Left: 4,
-  Right: 8,
-  Kick: 16,
-}
-```
-
-If a player has is pressing both up and kick the InputFlag integer will be the combination (with bitwise or) of 1 and 16. (which results in 17)
-
-To check only if a specific button is pressed (for example only kick) you can use `bitwise and` `&` against the Kick value (16) and then check if that is not equal to 0.
-
-```javascript
-const isKickPressed = (player.input & InputBits.Kick) != 0
 ```
 
 ***
@@ -691,3 +668,11 @@ room.setDiscProperties(5, {cMask: discProps.cMask | cf.wall});
 InputFlagsObject contains flag constants that are used as helpers for reading player input flags.
 
 The flags are `up`, `down`, `left`, `right` and `kick`.
+
+Example usage:
+```js
+const player = room.getPlayer(0);
+if ( player.input & room.InputFlags.kick != 0 ) {
+  console.log("Player kick key is down");
+}
+```
